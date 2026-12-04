@@ -5,6 +5,12 @@ and versions follow [Semantic Versioning](https://semver.org/). Each release's s
 
 ## [Unreleased]
 
+### Fixed
+
+- On the Requests page, a screen reader now names the ideas list instead of calling it a scroll area, and a ring
+  shows where Tab has got to while the list has focus. Tab also walks down the page as it reads: the list, then each
+  Vote, then **See every idea on GitHub**.
+
 ## [0.1.6] - 2026-12-04
 
 ### Changed
@@ -15,12 +21,6 @@ and versions follow [Semantic Versioning](https://semver.org/). Each release's s
 - Spotify sync now searches one new track every 5 seconds, the way a person would, so a long run doesn't run into
   Spotify's limit. A library of 1000 new tracks takes about 85 minutes; tracks matched before are free.
 - The software from other people inside the app is updated to newer versions.
-
-### Fixed
-
-- On the Requests page, a screen reader now names the ideas list instead of calling it a scroll area, and a ring
-  shows where Tab has got to while the list has focus. Tab also walks down the page as it reads: the list, then each
-  Vote, then **See every idea on GitHub**.
 
 ## [0.1.5] - 2026-11-29
 

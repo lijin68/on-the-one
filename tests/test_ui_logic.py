@@ -554,5 +554,6 @@ def test_requests_tab_a11y(app):
         < stops.index(t.bug_btn)
         < stops.index(t.scroll)
         < stops.index(votes[0])
+        < stops.index(votes[-1])
         < stops.index(t.all_btn)
     )
