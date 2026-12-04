@@ -440,3 +440,19 @@ def test_the_preview_table_shows_where_you_are_in_both_themes(app):
         assert [i.row() for i in t.table.selectedIndexes()].count(1) == t.table.columnCount()  # the whole row
         t.close()
     theme.apply(app, "dark", theme.DEFAULT_ACCENT)
+
+
+def test_requests_tab_a11y(app):
+    from djtoolkit.ui.requests_tab import RequestsTab
+
+    # A dummy fetch, so the test never reaches GitHub
+    t = RequestsTab(fetch=lambda: [])
+    t.guide_btn = t.suggest_btn  # where _tab_stops starts walking this page
+
+    assert t.scroll.accessibleName() == "Ideas list"
+    assert t.status.accessibleName() == "Status"
+
+    stops = _tab_stops(t)
+    assert t.suggest_btn in stops
+    assert t.scroll in stops
+    assert t.all_btn in stops
