@@ -11,7 +11,15 @@ from collections.abc import Callable
 
 from PySide6.QtCore import Qt, QUrl
 from PySide6.QtGui import QDesktopServices
-from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QScrollArea, QVBoxLayout, QWidget
+from PySide6.QtWidgets import (
+    QFrame,
+    QHBoxLayout,
+    QLabel,
+    QPushButton,
+    QScrollArea,
+    QVBoxLayout,
+    QWidget,
+)
 
 from .. import feedback
 from ..feedback import FeedbackUnavailable, Idea
@@ -83,6 +91,7 @@ class RequestsTab(QWidget):
         holder.setLayout(self.rows)
         self.scroll = QScrollArea()
         self.scroll.setAccessibleName("Ideas list")
+        self.scroll.setObjectName("posts")  # the theme's focus ring for a scroll area (QScrollArea#posts)
         self.scroll.setWidgetResizable(True)
         self.scroll.setFrameShape(QFrame.Shape.NoFrame)
         self.scroll.setWidget(holder)
@@ -132,6 +141,17 @@ class RequestsTab(QWidget):
         for idea in self.ideas:
             self.rows.addWidget(self._row(idea))
         self.rows.addStretch(1)
+        self._tab_down_the_page()
+
+    def _tab_down_the_page(self) -> None:
+        """Tab goes down the page: the list, then each Vote, then "See every idea". The rows are built after the
+        footer button, so without this Tab would reach it first and then come back up the list."""
+        votes = [
+            b for b in self.scroll.widget().findChildren(QPushButton) if b.accessibleName().startswith("Vote for ")
+        ]
+        order = [self.scroll, *votes, self.all_btn]
+        for before, after in zip(order, order[1:]):
+            QWidget.setTabOrder(before, after)
 
     # ------------------------------------------------------------- rows
     def _row(self, idea: Idea) -> QWidget:

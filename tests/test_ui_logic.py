@@ -530,15 +530,29 @@ def test_a_pause_from_spotify_waits_that_long_and_carries_on(app):
 
 # ----------------------------------------------------------- the Requests page, by keyboard
 def test_requests_tab_a11y(app):
+    from djtoolkit.feedback import Idea
     from djtoolkit.ui.requests_tab import RequestsTab
 
-    # A dummy fetch, so the test never reaches GitHub
-    t = RequestsTab(fetch=lambda: [])
+    # A dummy fetch, so the test never reaches GitHub. Two ideas, so the rows' Vote buttons are there to walk.
+    ideas = [
+        Idea(1, "Detect the key of an acapella", 12, ""),
+        Idea(2, "A gig-ready check for your USB", 9, ""),
+    ]
+    t = RequestsTab(fetch=lambda: ideas)
+    t.load_now()
 
     assert t.scroll.accessibleName() == "Ideas list"
+    assert t.scroll.objectName() == "posts"  # the theme draws the focus ring on QScrollArea#posts
     assert t.status.accessibleName() == "Status"
 
     stops = _tab_stops(t, t.suggest_btn)
-    assert t.suggest_btn in stops
-    assert t.scroll in stops
-    assert t.all_btn in stops
+    votes = [w for w in stops if w.accessibleName().startswith("Vote for ")]
+    assert len(votes) == len(ideas), "every row's Vote button should be a tab stop"
+    # Tab goes down the page: the two ways to send something, then the list, then its votes, then "See every idea"
+    assert (
+        stops.index(t.suggest_btn)
+        < stops.index(t.bug_btn)
+        < stops.index(t.scroll)
+        < stops.index(votes[0])
+        < stops.index(t.all_btn)
+    )
